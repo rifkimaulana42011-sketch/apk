@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Reproduction Quest</title>
+  <link rel="stylesheet" href="pp.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🌿 Animal Quest</div>
+  <div class="coin-display">🪙 <span id="coinCount">0</span></div>
+</header>
+
+<main>
+
+  <!-- MENU UTAMA -->
+  <section id="homeScreen" class="screen active">
+    <div class="panel hero">
+      <div id="homePet" class="mascot">🦊</div>
+      <p class="eyebrow">JUNGLE ADVENTURE</p>
+      <h1>Animal Reproduction Quest</h1>
+      <p>Pelajari cara hewan berkembang biak sambil menjelajahi dunia mereka!</p>
+
+      <input id="nickname" placeholder="Masukkan nama kamu" maxlength="20">
+      <button id="startButton" class="primary">Mulai Petualangan</button>
+
+      <div class="home-buttons">
+        <button id="openShop" class="secondary">🛒 Jungle Shop</button>
+        <button id="openBook" class="secondary">📖 Ensiklopedia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILIH MODE -->
+  <section id="modeScreen" class="screen">
+    <div class="panel">
+      <p class="eyebrow">CHOOSE YOUR ADVENTURE</p>
+      <h2>🎮 Pilih Mode Permainan</h2>
+      <p>Pilih tantangan yang ingin kamu mainkan!</p>
+
+      <div class="mode-grid">
+        <button id="quizMode" class="mode-card">
+          <span>📝</span>
+          <h3>Quiz Mode</h3>
+          <p>Jawab soal tentang perkembangbiakan hewan.</p>
+          <small>7 - 10 - 12 Soal</small>
+        </button>
+
+        <button id="dragMode" class="mode-card">
+          <span>🐾</span>
+          <h3>Drag & Drop</h3>
+          <p>Kelompokkan hewan ke kategori yang tepat.</p>
+          <small>10 Hewan</small>
+        </button>
+      </div>
+
+      <button id="modeBack" class="secondary">← Menu Utama</button>
+    </div>
+  </section>
+
+  <!-- PILIH LEVEL -->
+  <section id="levelScreen" class="screen">
+    <div class="panel">
+      <h2>🌳 Pilih Level</h2>
+      <p id="welcomeText">Selamat datang!</p>
+
+      <div class="level-grid">
+        <button class="level-card green" data-level="0">
+          <span>⭐ LEVEL 1</span>
+          <b>7 Soal</b>
+          <small>Pemula</small>
+        </button>
+
+        <button class="level-card blue" data-level="1">
+          <span>⭐⭐ LEVEL 2</span>
+          <b>10 Soal</b>
+          <small>Menengah</small>
+        </button>
+
+        <button class="level-card purple" data-level="2">
+          <span>⭐⭐⭐ LEVEL 3</span>
+          <b>12 Soal</b>
+          <small>Menantang</small>
+        </button>
+      </div>
+
+      <button id="levelBack" class="secondary">← Kembali</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizScreen" class="screen">
+    <div class="panel quiz-panel">
+      <div class="quiz-top">
+        <button id="exitQuiz" class="small-btn">✕</button>
+        <b id="levelLabel">LEVEL 1</b>
+        <span>🪙 <b id="quizCoins">0</b></span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="quiz-info">
+        <span id="questionCount">Soal 1/7</span>
+        <span>Skor: <b id="score">0</b></span>
+      </div>
+
+      <div id="quizAnimal" class="animal-display">🐔</div>
+      <h2 id="questionText">Pertanyaan muncul di sini</h2>
+
+      <button id="hintButton" class="hint-button">💡 Gunakan Hint (5 koin)</button>
+      <p id="hintText" class="hint-text hidden"></p>
+
+      <div id="answerOptions" class="answer-grid"></div>
+      <p id="feedback" class="feedback"></p>
+
+      <button id="nextButton" class="primary hidden">Soal Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- DRAG & DROP -->
+  <section id="dragScreen" class="screen">
+    <div class="panel">
+      <div class="quiz-top">
+        <button id="dragExit" class="small-btn">✕</button>
+        <b>🐾 DRAG & DROP</b>
+        <span>⭐ <b id="dragScore">0</b></span>
+      </div>
+
+      <div class="progress-track">
+        <div id="dragProgress"></div>
+      </div>
+
+      <p id="dragCount">Hewan 1/10</p>
+      <h2>Kelompokkan Hewan!</h2>
+      <p class="drag-instruction">Seret hewan ke kategori yang benar, atau klik hewan lalu klik kategorinya.</p>
+
+      <div id="dragAnimal" class="drag-animal" draggable="true">🐔</div>
+      <h3 id="dragAnimalName">Ayam</h3>
+
+      <div class="drop-grid">
+        <div class="drop-zone" data-kind="ovipar">
+          <span>🥚</span>
+          <h3>Ovipar</h3>
+          <p>Bertelur</p>
+        </div>
+
+        <div class="drop-zone" data-kind="vivipar">
+          <span>🐄</span>
+          <h3>Vivipar</h3>
+          <p>Melahirkan</p>
+        </div>
+
+        <div class="drop-zone" data-kind="ovovivipar">
+          <span>🐍</span>
+          <h3>Ovovivipar</h3>
+          <p>Telur menetas di dalam tubuh induk</p>
+        </div>
+      </div>
+
+      <p id="dragFeedback" class="feedback"></p>
+      <button id="dragNext" class="primary hidden">Hewan Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <section id="resultScreen" class="screen">
+    <div class="panel result-panel">
+      <div class="result-icon">🏆</div>
+      <h2 id="resultTitle">Permainan Selesai!</h2>
+      <p id="resultMessage"></p>
+      <h1 id="resultScore">0</h1>
+      <p>Skor kamu</p>
+      <p id="rewardMessage" class="reward-message"></p>
+      <button id="continueButton" class="primary">Kembali ke Level</button>
+      <button id="resultHome" class="secondary">Menu Utama</button>
+    </div>
+  </section>
+
+  <!-- JUNGLE SHOP -->
+  <section id="shopScreen" class="screen">
+    <div class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SPEND YOUR COINS</p>
+          <h2>🛒 Jungle Shop</h2>
+        </div>
+        <span class="coin-display">🪙 <span id="shopCoins">0</span></span>
+      </div>
+
+      <div class="shop-tabs">
+        <button class="tab active" data-category="all">Semua</button>
+        <button class="tab" data-category="pet">Pet</button>
+        <button class="tab" data-category="background">Background</button>
+        <button class="tab" data-category="other">Lainnya</button>
+      </div>
+
+      <div id="shopItems" class="shop-grid"></div>
+      <button id="shopBack" class="secondary">← Kembali</button>
+    </div>
+  </section>
+
+  <!-- ENSIKLOPEDIA -->
+  <section id="bookScreen" class="screen">
+    <div class="panel">
+      <p class="eyebrow">LEARN MORE</p>
+      <h2>📖 Ensiklopedia Hewan</h2>
+      <p id="bookStatus" class="book-status"></p>
+      <div id="encyclopediaContent"></div>
+      <button id="bookBack" class="secondary">← Kembali</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Animal Reproduction Quest © 2026</p>
+  <p>Learn • Play • Explore</p>
+</footer>
+
+<script src="lanjut.js"></script>
+</body>
+</html>
